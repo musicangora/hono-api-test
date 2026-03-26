@@ -2,3 +2,5 @@ node_modules
 dist
 .env
 data
+library.db
+drizzle.config.js

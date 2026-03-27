@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { createApp } from '../../app.js';
-import { db } from '../../db/index.js';
-import { rentals } from '../../db/schema.js';
-import { resetTestDatabase, seedBooks, seedUsers } from '../../test-support/database.js';
+import { createApp } from '../app.js';
+import { db } from '../db/index.js';
+import { rentals } from '../db/schema.js';
+import { resetTestDatabase, seedBooks, seedUsers } from '../test-support/database.js';
 
 const app = createApp({ enableLogger: false });
 

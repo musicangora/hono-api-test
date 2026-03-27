@@ -2,10 +2,10 @@ import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { logger } from 'hono/logger';
 
-import { createApiRouter } from './lib/api-router.js';
 import { createAppDependencies, type AppDependencies } from './lib/dependencies.js';
 import { onError } from './middleware/error-handler.js';
 import { authPlaceholderMiddleware } from './middleware/auth.js';
+import { createApiRouter } from './routes/index.js';
 import { requestContextMiddleware } from './middleware/request-context.js';
 import type { AppBindings } from './types.js';
 

@@ -18,11 +18,12 @@
 ## アーキテクチャ方針
 
 - Hono の route は薄く保ち、HTTP 入出力とバリデーションに集中させます
+- controller は request/response の調停を担当します
 - 業務ロジックは service に集約します
 - DB アクセスは repository に閉じ込めます
 - 依存性の組み立ては `src/lib/dependencies.ts` で行います
 
-Java の 3 層アーキテクチャに寄せつつ、Hono の小さなモジュール性を保つため、`features/<domain>/routes|service|repository` の形で機能ごとに分割しています。
+Java の 3 層アーキテクチャに寄せつつ、ファイル名はシンプルに保つため、役割をディレクトリで分けて `books.ts` や `rentals.ts` のようなドメイン名だけで揃えています。
 
 ## ディレクトリ構成
 
@@ -39,29 +40,31 @@ backend/
 │   │   ├── index.ts
 │   │   ├── schema.ts
 │   │   └── seed.ts
-│   ├── features/
-│   │   ├── books/
-│   │   │   ├── books.repository.ts
-│   │   │   ├── books.routes.ts
-│   │   │   ├── books.routes.test.ts
-│   │   │   └── books.service.ts
-│   │   ├── rentals/
-│   │   │   ├── rentals.repository.ts
-│   │   │   ├── rentals.routes.ts
-│   │   │   ├── rentals.routes.test.ts
-│   │   │   └── rentals.service.ts
-│   │   └── users/
-│   │       └── users.repository.ts
+│   ├── controllers/
+│   │   ├── books.ts
+│   │   └── rentals.ts
 │   ├── lib/
-│   │   ├── api-router.ts
 │   │   └── dependencies.ts
 │   ├── middleware/
 │   │   ├── auth.ts
 │   │   ├── error-handler.ts
 │   │   └── request-context.ts
-├── drizzle/
+│   ├── repositories/
+│   │   ├── books.ts
+│   │   ├── rentals.ts
+│   │   └── users.ts
+│   ├── routes/
+│   │   ├── books.ts
+│   │   ├── books.test.ts
+│   │   ├── index.ts
+│   │   ├── rentals.ts
+│   │   └── rentals.test.ts
+│   ├── services/
+│   │   ├── books.ts
+│   │   └── rentals.ts
 │   └── test-support/
 │       └── database.ts
+├── drizzle/
 ├── Dockerfile
 ├── docker-compose.yml
 ├── drizzle.config.ts
@@ -121,7 +124,7 @@ npm test
 ```
 
 - Vitest と Hono の `app.request()` を使って API の unit test を実行します
-- route に近い API テストは feature 配下に置いています
+- route に近い API テストは `src/routes` 配下に置いています
 - 共有の DB 初期化ヘルパーだけ `src/test-support` にまとめています
 - テストごとに一時 SQLite を作り直すため、実データには影響しません
 

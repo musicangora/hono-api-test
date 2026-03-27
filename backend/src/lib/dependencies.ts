@@ -1,10 +1,12 @@
-import { createBooksRepository } from '../features/books/books.repository.js';
-import { createBooksRouter } from '../features/books/books.routes.js';
-import { createBooksService } from '../features/books/books.service.js';
-import { createRentalsRepository } from '../features/rentals/rentals.repository.js';
-import { createRentalsRouter } from '../features/rentals/rentals.routes.js';
-import { createRentalsService } from '../features/rentals/rentals.service.js';
-import { createUsersRepository } from '../features/users/users.repository.js';
+import { createBooksController } from '../controllers/books.js';
+import { createRentalsController } from '../controllers/rentals.js';
+import { createBooksRepository } from '../repositories/books.js';
+import { createRentalsRepository } from '../repositories/rentals.js';
+import { createUsersRepository } from '../repositories/users.js';
+import { createBooksRouter } from '../routes/books.js';
+import { createRentalsRouter } from '../routes/rentals.js';
+import { createBooksService } from '../services/books.js';
+import { createRentalsService } from '../services/rentals.js';
 
 export const createAppDependencies = () => {
   const usersRepository = createUsersRepository();
@@ -19,6 +21,12 @@ export const createAppDependencies = () => {
     rentalsRepository,
     usersRepository,
   });
+  const booksController = createBooksController({
+    booksService,
+  });
+  const rentalsController = createRentalsController({
+    rentalsService,
+  });
 
   return {
     repositories: {
@@ -30,9 +38,13 @@ export const createAppDependencies = () => {
       booksService,
       rentalsService,
     },
+    controllers: {
+      booksController,
+      rentalsController,
+    },
     routers: {
-      booksRouter: createBooksRouter({ booksService }),
-      rentalsRouter: createRentalsRouter({ rentalsService }),
+      booksRouter: createBooksRouter({ booksController }),
+      rentalsRouter: createRentalsRouter({ rentalsController }),
     },
   };
 };

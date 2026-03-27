@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
 
 import type { AppBindings } from '../types.js';
-import type { AppDependencies } from './dependencies.js';
+import type { AppDependencies } from '../lib/dependencies.js';
 
 export const createApiRouter = (dependencies: AppDependencies) => {
   const router = new Hono<AppBindings>();

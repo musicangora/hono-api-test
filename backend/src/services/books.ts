@@ -1,5 +1,5 @@
-import { ApiError } from '../../errors.js';
-import type { BooksRepository } from './books.repository.js';
+import { ApiError } from '../errors.js';
+import type { BooksRepository } from '../repositories/books.js';
 
 type Dependencies = {
   booksRepository: BooksRepository;

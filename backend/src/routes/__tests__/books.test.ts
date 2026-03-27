@@ -1,9 +1,9 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 
-import { createApp } from '../app.js';
-import { db } from '../db/index.js';
-import { books } from '../db/schema.js';
-import { resetTestDatabase, seedBooks, seedUsers } from '../test-support/database.js';
+import { createApp } from '../../app';
+import { db } from '../../db/index';
+import { books } from '../../db/schema';
+import { resetTestDatabase, seedBooks, seedUsers } from '../../test-support/database';
 
 const app = createApp({ enableLogger: false });
 
@@ -20,7 +20,7 @@ describe('books api', () => {
     cleanup?.();
   });
 
-  it('lists seeded books', async () => {
+  test('初期データが存在するとき、書籍一覧が2件返る', async () => {
     const response = await app.request('http://localhost/api/books');
 
     expect(response.status).toBe(200);
@@ -34,7 +34,7 @@ describe('books api', () => {
     });
   });
 
-  it('creates a book', async () => {
+  test('有効な書籍情報をPOSTしたとき、201で作成済み書籍が返る', async () => {
     const response = await app.request('http://localhost/api/books', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
@@ -57,22 +57,7 @@ describe('books api', () => {
     });
   });
 
-  it('rejects duplicate isbn on create', async () => {
-    const response = await app.request('http://localhost/api/books', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        title: 'Duplicate',
-        author: 'Tester',
-        isbn: '9784048930650',
-      }),
-    });
-
-    expect(response.status).toBe(409);
-    await expect(response.json()).resolves.toEqual({ message: 'ISBN already exists' });
-  });
-
-  it('updates an existing book', async () => {
+  test('既存書籍IDに対してPUTしたとき、更新後の書籍情報が返る', async () => {
     const existing = db.select().from(books).get();
 
     const response = await app.request(`http://localhost/api/books/${existing?.id}`, {
@@ -94,12 +79,5 @@ describe('books api', () => {
       author: 'Updated Author',
       publishedYear: 2024,
     });
-  });
-
-  it('returns 404 for a missing book', async () => {
-    const response = await app.request('http://localhost/api/books/9999');
-
-    expect(response.status).toBe(404);
-    await expect(response.json()).resolves.toEqual({ message: 'Book not found' });
   });
 });

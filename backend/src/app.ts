@@ -2,11 +2,11 @@ import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { logger } from 'hono/logger';
 
-import { onError } from './middleware/error-handler.js';
-import { authPlaceholderMiddleware } from './middleware/auth.js';
-import { apiRouter } from './routes/index.js';
-import { requestContextMiddleware } from './middleware/request-context.js';
-import type { AppBindings } from './types.js';
+import { onError } from './middleware/error-handler';
+import { authPlaceholderMiddleware } from './middleware/auth';
+import { apiRouter } from './routes';
+import { requestContextMiddleware } from './middleware/request-context';
+import type { AppBindings } from './types';
 
 export const createApp = (options?: { enableLogger?: boolean }) => {
   const app = new Hono<AppBindings>();

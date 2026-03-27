@@ -1,4 +1,4 @@
-import { ApiError } from '../errors.js';
+import { ApiError } from '../errors';
 import {
   createBookRecord,
   deleteBookById,
@@ -7,7 +7,7 @@ import {
   findBookByIsbn,
   searchBooksByQuery,
   updateBookRecord,
-} from '../repositories/books.js';
+} from '../repositories/books';
 
 type SaveBookInput = {
   title: string;

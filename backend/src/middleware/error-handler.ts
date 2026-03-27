@@ -1,7 +1,7 @@
 import type { Context } from 'hono';
 import { ZodError } from 'zod';
 
-import { ApiError } from '../errors.js';
+import { ApiError } from '../errors';
 
 export const onError = (error: Error, c: Context) => {
   if (error instanceof ZodError) {

@@ -1,7 +1,7 @@
 import { desc, eq, like, or } from 'drizzle-orm';
 
-import { db } from '../db/index.js';
-import { books } from '../db/schema.js';
+import { db } from '../db/index';
+import { books } from '../db/schema';
 
 export const findAllBooks = () =>
   db.select().from(books).orderBy(desc(books.createdAt)).all();

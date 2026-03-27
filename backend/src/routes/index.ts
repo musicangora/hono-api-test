@@ -1,8 +1,8 @@
 import { Hono } from 'hono';
 
-import { booksRouter } from './books.js';
-import { rentalsRouter } from './rentals.js';
-import type { AppBindings } from '../types.js';
+import { booksRouter } from './books';
+import { rentalsRouter } from './rentals';
+import type { AppBindings } from '../types';
 
 export const apiRouter = new Hono<AppBindings>();
 

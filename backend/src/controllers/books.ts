@@ -7,9 +7,9 @@ import {
   listBooks as listBooksService,
   searchBooks as searchBooksService,
   updateBook as updateBookService,
-} from '../services/books.js';
-import type { AppBindings } from '../types.js';
-import { bookInputSchema, bookSearchSchema, idParamSchema } from '../validators.js';
+} from '../services/books';
+import type { AppBindings } from '../types';
+import { bookInputSchema, bookSearchSchema, idParamSchema } from '../validators';
 
 export const listBooks = (c: Context<AppBindings>) => c.json(listBooksService());
 

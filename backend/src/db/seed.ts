@@ -1,8 +1,8 @@
 import { hashSync } from 'bcryptjs';
 import { eq } from 'drizzle-orm';
 
-import { db, sqlite } from './index.js';
-import { books, users } from './schema.js';
+import { db, sqlite } from './index';
+import { books, users } from './schema';
 
 const seedUsers = [
   { username: 'admin', password: 'admin', role: 'ADMIN' as const },

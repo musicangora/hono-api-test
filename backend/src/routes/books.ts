@@ -7,8 +7,8 @@ import {
   listBooks,
   searchBooks,
   updateBook,
-} from '../controllers/books.js';
-import type { AppBindings } from '../types.js';
+} from '../controllers/books';
+import type { AppBindings } from '../types';
 
 export const booksRouter = new Hono<AppBindings>();
 

@@ -5,9 +5,9 @@ import {
   listRentals as listRentalsService,
   listRentalsByUserId,
   returnRental as returnRentalService,
-} from '../services/rentals.js';
-import type { AppBindings } from '../types.js';
-import { idParamSchema, rentalCreateSchema } from '../validators.js';
+} from '../services/rentals';
+import type { AppBindings } from '../types';
+import { idParamSchema, rentalCreateSchema } from '../validators';
 
 export const listRentals = (c: Context<AppBindings>) => c.json(listRentalsService());
 

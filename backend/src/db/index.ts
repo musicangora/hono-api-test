@@ -1,8 +1,8 @@
 import { drizzle, type BetterSQLite3Database } from 'drizzle-orm/better-sqlite3';
 import Database from 'better-sqlite3';
 
-import { env } from '../config.js';
-import * as schema from './schema.js';
+import { env } from '../config';
+import * as schema from './schema';
 
 export type AppDatabase = BetterSQLite3Database<typeof schema>;
 

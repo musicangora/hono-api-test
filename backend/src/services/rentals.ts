@@ -1,5 +1,5 @@
-import { ApiError } from '../errors.js';
-import { findBookById } from '../repositories/books.js';
+import { ApiError } from '../errors';
+import { findBookById } from '../repositories/books';
 import {
   createRentalRecord,
   findActiveRentalByBookId,
@@ -7,8 +7,8 @@ import {
   findRentalById,
   findRentalsByUserId,
   markRentalAsReturned,
-} from '../repositories/rentals.js';
-import { findUserById } from '../repositories/users.js';
+} from '../repositories/rentals';
+import { findUserById } from '../repositories/users';
 
 export const listRentals = () => findAllRentalsDetailed();
 

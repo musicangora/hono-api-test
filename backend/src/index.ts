@@ -1,8 +1,8 @@
 import { serve } from '@hono/node-server';
 import { fileURLToPath } from 'node:url';
 
-import { createApp } from './app.js';
-import { env } from './config.js';
+import { createApp } from './app';
+import { env } from './config';
 
 const app = createApp();
 

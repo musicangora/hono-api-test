@@ -1,7 +1,7 @@
 import { createMiddleware } from 'hono/factory';
 
-import { env } from '../config.js';
-import type { AppBindings } from '../types.js';
+import { env } from '../config';
+import type { AppBindings } from '../types';
 
 const DEFAULT_ROLE = 'USER' as const;
 

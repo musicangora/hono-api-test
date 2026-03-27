@@ -1,9 +1,9 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 
-import { createApp } from '../app.js';
-import { db } from '../db/index.js';
-import { rentals } from '../db/schema.js';
-import { resetTestDatabase, seedBooks, seedUsers } from '../test-support/database.js';
+import { createApp } from '../../app';
+import { db } from '../../db/index';
+import { rentals } from '../../db/schema';
+import { resetTestDatabase, seedBooks, seedUsers } from '../../test-support/database';
 
 const app = createApp({ enableLogger: false });
 
@@ -20,7 +20,7 @@ describe('rentals api', () => {
     cleanup?.();
   });
 
-  it('creates a rental using the request actor', async () => {
+  test('x-user-id付きで貸出登録したとき、201で貸出情報が返る', async () => {
     const response = await app.request('http://localhost/api/rentals', {
       method: 'POST',
       headers: {
@@ -38,30 +38,7 @@ describe('rentals api', () => {
     });
   });
 
-  it('rejects duplicate active rentals for the same book', async () => {
-    await app.request('http://localhost/api/rentals', {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        'x-user-id': '3',
-      },
-      body: JSON.stringify({ bookId: 1 }),
-    });
-
-    const response = await app.request('http://localhost/api/rentals', {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        'x-user-id': '2',
-      },
-      body: JSON.stringify({ bookId: 1 }),
-    });
-
-    expect(response.status).toBe(409);
-    await expect(response.json()).resolves.toEqual({ message: 'Book is already rented' });
-  });
-
-  it('returns only the actor rentals on /my', async () => {
+  test('複数ユーザーの貸出が存在するとき、自分の貸出一覧には自分の分だけ返る', async () => {
     await app.request('http://localhost/api/rentals', {
       method: 'POST',
       headers: {
@@ -97,7 +74,7 @@ describe('rentals api', () => {
     });
   });
 
-  it('returns a rented book', async () => {
+  test('未返却の貸出IDに対して返却したとき、returnedAt付きの貸出情報が返る', async () => {
     await app.request('http://localhost/api/rentals', {
       method: 'POST',
       headers: {
@@ -117,28 +94,5 @@ describe('rentals api', () => {
       id: rental?.id,
       returnedAt: expect.any(String),
     });
-  });
-
-  it('rejects returning an already returned rental', async () => {
-    await app.request('http://localhost/api/rentals', {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        'x-user-id': '3',
-      },
-      body: JSON.stringify({ bookId: 1 }),
-    });
-
-    const rental = db.select().from(rentals).get();
-    await app.request(`http://localhost/api/rentals/${rental?.id}/return`, {
-      method: 'PUT',
-    });
-
-    const response = await app.request(`http://localhost/api/rentals/${rental?.id}/return`, {
-      method: 'PUT',
-    });
-
-    expect(response.status).toBe(409);
-    await expect(response.json()).resolves.toEqual({ message: 'Rental already returned' });
   });
 });

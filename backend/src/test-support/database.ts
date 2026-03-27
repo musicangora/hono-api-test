@@ -4,8 +4,8 @@ import { tmpdir } from 'node:os';
 
 import Database from 'better-sqlite3';
 
-import { db, setDatabaseConnection, sqlite } from '../db/index.js';
-import { books, users } from '../db/schema.js';
+import { db, setDatabaseConnection, sqlite } from '../db/index';
+import { books, users } from '../db/schema';
 
 export const resetTestDatabase = () => {
   sqlite.close();

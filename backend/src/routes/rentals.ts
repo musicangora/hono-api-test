@@ -5,8 +5,8 @@ import {
   listMyRentals,
   listRentals,
   returnRental,
-} from '../controllers/rentals.js';
-import type { AppBindings } from '../types.js';
+} from '../controllers/rentals';
+import type { AppBindings } from '../types';
 
 export const rentalsRouter = new Hono<AppBindings>();
 

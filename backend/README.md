@@ -48,16 +48,17 @@ backend/
 │   │   ├── error-handler.ts
 │   │   └── request-context.ts
 │   ├── repositories/
+│   │   ├── __tests__/
 │   │   ├── books.ts
 │   │   ├── rentals.ts
 │   │   └── users.ts
 │   ├── routes/
+│   │   ├── __tests__/
 │   │   ├── books.ts
-│   │   ├── books.test.ts
 │   │   ├── index.ts
-│   │   ├── rentals.ts
-│   │   └── rentals.test.ts
+│   │   └── rentals.ts
 │   ├── services/
+│   │   ├── __tests__/
 │   │   ├── books.ts
 │   │   └── rentals.ts
 │   └── test-support/
@@ -122,7 +123,7 @@ npm test
 ```
 
 - Vitest と Hono の `app.request()` を使って API の unit test を実行します
-- route に近い API テストは `src/routes` 配下に置いています
+- route / service / repository ごとに `__tests__` 配下へテストを分けています
 - 共有の DB 初期化ヘルパーだけ `src/test-support` にまとめています
 - テストごとに一時 SQLite を作り直すため、実データには影響しません
 

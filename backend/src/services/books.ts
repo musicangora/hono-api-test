@@ -1,5 +1,13 @@
 import { ApiError } from '../errors.js';
-import { booksRepository } from '../repositories/books.js';
+import {
+  createBookRecord,
+  deleteBookById,
+  findAllBooks,
+  findBookById,
+  findBookByIsbn,
+  searchBooksByQuery,
+  updateBookRecord,
+} from '../repositories/books.js';
 
 type SaveBookInput = {
   title: string;
@@ -15,58 +23,56 @@ const normalizeBookInput = (payload: SaveBookInput) => ({
   description: payload.description ?? null,
 });
 
-export const booksService = {
-  listBooks: () => booksRepository.findAll(),
+export const listBooks = () => findAllBooks();
 
-  searchBooks: (query: string) => booksRepository.search(query),
+export const searchBooks = (query: string) => searchBooksByQuery(query);
 
-  getBookById: (id: number) => {
-    const book = booksRepository.findById(id);
-    if (!book) {
-      throw new ApiError(404, 'Book not found');
-    }
+export const getBookById = (id: number) => {
+  const book = findBookById(id);
+  if (!book) {
+    throw new ApiError(404, 'Book not found');
+  }
 
-    return book;
-  },
+  return book;
+};
 
-  createBook: (payload: SaveBookInput) => {
-    const duplicate = booksRepository.findByIsbn(payload.isbn);
-    if (duplicate) {
+export const createBook = (payload: SaveBookInput) => {
+  const duplicate = findBookByIsbn(payload.isbn);
+  if (duplicate) {
+    throw new ApiError(409, 'ISBN already exists');
+  }
+
+  return createBookRecord(normalizeBookInput(payload));
+};
+
+export const updateBook = (id: number, payload: SaveBookInput) => {
+  const existing = findBookById(id);
+  if (!existing) {
+    throw new ApiError(404, 'Book not found');
+  }
+
+  if (payload.isbn !== existing.isbn) {
+    const isbnConflict = findBookByIsbn(payload.isbn);
+    if (isbnConflict) {
       throw new ApiError(409, 'ISBN already exists');
     }
+  }
 
-    return booksRepository.create(normalizeBookInput(payload));
-  },
+  return updateBookRecord(id, {
+    ...normalizeBookInput(payload),
+    updatedAt: new Date(),
+  });
+};
 
-  updateBook: (id: number, payload: SaveBookInput) => {
-    const existing = booksRepository.findById(id);
-    if (!existing) {
-      throw new ApiError(404, 'Book not found');
-    }
+export const deleteBook = (id: number) => {
+  const existing = findBookById(id);
+  if (!existing) {
+    throw new ApiError(404, 'Book not found');
+  }
 
-    if (payload.isbn !== existing.isbn) {
-      const isbnConflict = booksRepository.findByIsbn(payload.isbn);
-      if (isbnConflict) {
-        throw new ApiError(409, 'ISBN already exists');
-      }
-    }
-
-    return booksRepository.update(id, {
-      ...normalizeBookInput(payload),
-      updatedAt: new Date(),
-    });
-  },
-
-  deleteBook: (id: number) => {
-    const existing = booksRepository.findById(id);
-    if (!existing) {
-      throw new ApiError(404, 'Book not found');
-    }
-
-    try {
-      booksRepository.deleteById(id);
-    } catch {
-      throw new ApiError(409, 'Book cannot be deleted while rental history exists');
-    }
-  },
+  try {
+    deleteBookById(id);
+  } catch {
+    throw new ApiError(409, 'Book cannot be deleted while rental history exists');
+  }
 };

@@ -1,36 +1,41 @@
 import type { Context } from 'hono';
 
-import { booksService } from '../services/books.js';
+import {
+  createBook as createBookService,
+  deleteBook as deleteBookService,
+  getBookById as getBookByIdService,
+  listBooks as listBooksService,
+  searchBooks as searchBooksService,
+  updateBook as updateBookService,
+} from '../services/books.js';
 import type { AppBindings } from '../types.js';
 import { bookInputSchema, bookSearchSchema, idParamSchema } from '../validators.js';
 
-export const booksController = {
-  list: (c: Context<AppBindings>) => c.json(booksService.listBooks()),
+export const listBooks = (c: Context<AppBindings>) => c.json(listBooksService());
 
-  search: (c: Context<AppBindings>) => {
-    const { q } = bookSearchSchema.parse(c.req.query());
-    return c.json(booksService.searchBooks(q));
-  },
+export const searchBooks = (c: Context<AppBindings>) => {
+  const { q } = bookSearchSchema.parse(c.req.query());
+  return c.json(searchBooksService(q));
+};
 
-  getById: (c: Context<AppBindings>) => {
-    const { id } = idParamSchema.parse(c.req.param());
-    return c.json(booksService.getBookById(id));
-  },
+export const getBookById = (c: Context<AppBindings>) => {
+  const { id } = idParamSchema.parse(c.req.param());
+  return c.json(getBookByIdService(id));
+};
 
-  create: async (c: Context<AppBindings>) => {
-    const payload = bookInputSchema.parse(await c.req.json());
-    return c.json(booksService.createBook(payload), 201);
-  },
+export const createBook = async (c: Context<AppBindings>) => {
+  const payload = bookInputSchema.parse(await c.req.json());
+  return c.json(createBookService(payload), 201);
+};
 
-  update: async (c: Context<AppBindings>) => {
-    const { id } = idParamSchema.parse(c.req.param());
-    const payload = bookInputSchema.parse(await c.req.json());
-    return c.json(booksService.updateBook(id, payload));
-  },
+export const updateBook = async (c: Context<AppBindings>) => {
+  const { id } = idParamSchema.parse(c.req.param());
+  const payload = bookInputSchema.parse(await c.req.json());
+  return c.json(updateBookService(id, payload));
+};
 
-  remove: (c: Context<AppBindings>) => {
-    const { id } = idParamSchema.parse(c.req.param());
-    booksService.deleteBook(id);
-    return c.body(null, 204);
-  },
+export const deleteBook = (c: Context<AppBindings>) => {
+  const { id } = idParamSchema.parse(c.req.param());
+  deleteBookService(id);
+  return c.body(null, 204);
 };

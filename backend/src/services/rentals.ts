@@ -1,42 +1,47 @@
 import { ApiError } from '../errors.js';
-import { booksRepository } from '../repositories/books.js';
-import { rentalsRepository } from '../repositories/rentals.js';
-import { usersRepository } from '../repositories/users.js';
+import { findBookById } from '../repositories/books.js';
+import {
+  createRentalRecord,
+  findActiveRentalByBookId,
+  findAllRentalsDetailed,
+  findRentalById,
+  findRentalsByUserId,
+  markRentalAsReturned,
+} from '../repositories/rentals.js';
+import { findUserById } from '../repositories/users.js';
 
-export const rentalsService = {
-  listRentals: () => rentalsRepository.findAllDetailed(),
+export const listRentals = () => findAllRentalsDetailed();
 
-  listRentalsByUserId: (userId: number) => rentalsRepository.findAllByUserId(userId),
+export const listRentalsByUserId = (userId: number) => findRentalsByUserId(userId);
 
-  createRental: (userId: number, bookId: number) => {
-    const user = usersRepository.findById(userId);
-    if (!user) {
-      throw new ApiError(404, 'User not found');
-    }
+export const createRental = (userId: number, bookId: number) => {
+  const user = findUserById(userId);
+  if (!user) {
+    throw new ApiError(404, 'User not found');
+  }
 
-    const book = booksRepository.findById(bookId);
-    if (!book) {
-      throw new ApiError(404, 'Book not found');
-    }
+  const book = findBookById(bookId);
+  if (!book) {
+    throw new ApiError(404, 'Book not found');
+  }
 
-    const activeRental = rentalsRepository.findActiveByBookId(bookId);
-    if (activeRental) {
-      throw new ApiError(409, 'Book is already rented');
-    }
+  const activeRental = findActiveRentalByBookId(bookId);
+  if (activeRental) {
+    throw new ApiError(409, 'Book is already rented');
+  }
 
-    return rentalsRepository.create(userId, bookId);
-  },
+  return createRentalRecord(userId, bookId);
+};
 
-  returnRental: (rentalId: number) => {
-    const rental = rentalsRepository.findById(rentalId);
-    if (!rental) {
-      throw new ApiError(404, 'Rental not found');
-    }
+export const returnRental = (rentalId: number) => {
+  const rental = findRentalById(rentalId);
+  if (!rental) {
+    throw new ApiError(404, 'Rental not found');
+  }
 
-    if (rental.returnedAt) {
-      throw new ApiError(409, 'Rental already returned');
-    }
+  if (rental.returnedAt) {
+    throw new ApiError(409, 'Rental already returned');
+  }
 
-    return rentalsRepository.markReturned(rentalId);
-  },
+  return markRentalAsReturned(rentalId);
 };

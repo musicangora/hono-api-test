@@ -21,7 +21,7 @@
 - controller は request/response の調停を担当します
 - 業務ロジックは service に集約します
 - DB アクセスは repository に閉じ込めます
-- 依存性の組み立ては `src/lib/dependencies.ts` で行います
+- 各層は下位層を直接 import するシンプルな構成にしています
 
 Java の 3 層アーキテクチャに寄せつつ、ファイル名はシンプルに保つため、役割をディレクトリで分けて `books.ts` や `rentals.ts` のようなドメイン名だけで揃えています。
 
@@ -43,8 +43,6 @@ backend/
 │   ├── controllers/
 │   │   ├── books.ts
 │   │   └── rentals.ts
-│   ├── lib/
-│   │   └── dependencies.ts
 │   ├── middleware/
 │   │   ├── auth.ts
 │   │   ├── error-handler.ts

@@ -1,19 +1,9 @@
 import { ApiError } from '../errors.js';
-import type { BooksRepository } from '../repositories/books.js';
-import type { RentalsRepository } from '../repositories/rentals.js';
-import type { UsersRepository } from '../repositories/users.js';
+import { booksRepository } from '../repositories/books.js';
+import { rentalsRepository } from '../repositories/rentals.js';
+import { usersRepository } from '../repositories/users.js';
 
-type Dependencies = {
-  usersRepository: UsersRepository;
-  booksRepository: BooksRepository;
-  rentalsRepository: RentalsRepository;
-};
-
-export const createRentalsService = ({
-  usersRepository,
-  booksRepository,
-  rentalsRepository,
-}: Dependencies) => ({
+export const rentalsService = {
   listRentals: () => rentalsRepository.findAllDetailed(),
 
   listRentalsByUserId: (userId: number) => rentalsRepository.findAllByUserId(userId),
@@ -49,6 +39,4 @@ export const createRentalsService = ({
 
     return rentalsRepository.markReturned(rentalId);
   },
-});
-
-export type RentalsService = ReturnType<typeof createRentalsService>;
+};

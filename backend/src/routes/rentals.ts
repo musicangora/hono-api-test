@@ -1,19 +1,11 @@
 import { Hono } from 'hono';
 
-import type { RentalsController } from '../controllers/rentals.js';
+import { rentalsController } from '../controllers/rentals.js';
 import type { AppBindings } from '../types.js';
 
-type Dependencies = {
-  rentalsController: RentalsController;
-};
+export const rentalsRouter = new Hono<AppBindings>();
 
-export const createRentalsRouter = ({ rentalsController }: Dependencies) => {
-  const router = new Hono<AppBindings>();
-
-  router.get('/', rentalsController.list);
-  router.get('/my', rentalsController.listMine);
-  router.post('/', rentalsController.create);
-  router.put('/:id/return', rentalsController.returnBook);
-
-  return router;
-};
+rentalsRouter.get('/', rentalsController.list);
+rentalsRouter.get('/my', rentalsController.listMine);
+rentalsRouter.post('/', rentalsController.create);
+rentalsRouter.put('/:id/return', rentalsController.returnBook);

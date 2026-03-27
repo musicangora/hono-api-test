@@ -1,13 +1,10 @@
 import { Hono } from 'hono';
 
+import { booksRouter } from './books.js';
+import { rentalsRouter } from './rentals.js';
 import type { AppBindings } from '../types.js';
-import type { AppDependencies } from '../lib/dependencies.js';
 
-export const createApiRouter = (dependencies: AppDependencies) => {
-  const router = new Hono<AppBindings>();
+export const apiRouter = new Hono<AppBindings>();
 
-  router.route('/books', dependencies.routers.booksRouter);
-  router.route('/rentals', dependencies.routers.rentalsRouter);
-
-  return router;
-};
+apiRouter.route('/books', booksRouter);
+apiRouter.route('/rentals', rentalsRouter);

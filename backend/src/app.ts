@@ -2,19 +2,14 @@ import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { logger } from 'hono/logger';
 
-import { createAppDependencies, type AppDependencies } from './lib/dependencies.js';
 import { onError } from './middleware/error-handler.js';
 import { authPlaceholderMiddleware } from './middleware/auth.js';
-import { createApiRouter } from './routes/index.js';
+import { apiRouter } from './routes/index.js';
 import { requestContextMiddleware } from './middleware/request-context.js';
 import type { AppBindings } from './types.js';
 
-export const createApp = (options?: {
-  enableLogger?: boolean;
-  dependencies?: AppDependencies;
-}) => {
+export const createApp = (options?: { enableLogger?: boolean }) => {
   const app = new Hono<AppBindings>();
-  const dependencies = options?.dependencies ?? createAppDependencies();
 
   if (options?.enableLogger ?? true) {
     app.use('*', logger());
@@ -27,7 +22,7 @@ export const createApp = (options?: {
   app.onError(onError);
 
   app.get('/healthz', (c) => c.json({ status: 'ok' }));
-  app.route('/api', createApiRouter(dependencies));
+  app.route('/api', apiRouter);
 
   return app;
 };

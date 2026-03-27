@@ -1,9 +1,5 @@
 import { ApiError } from '../errors.js';
-import type { BooksRepository } from '../repositories/books.js';
-
-type Dependencies = {
-  booksRepository: BooksRepository;
-};
+import { booksRepository } from '../repositories/books.js';
 
 type SaveBookInput = {
   title: string;
@@ -19,7 +15,7 @@ const normalizeBookInput = (payload: SaveBookInput) => ({
   description: payload.description ?? null,
 });
 
-export const createBooksService = ({ booksRepository }: Dependencies) => ({
+export const booksService = {
   listBooks: () => booksRepository.findAll(),
 
   searchBooks: (query: string) => booksRepository.search(query),
@@ -73,6 +69,4 @@ export const createBooksService = ({ booksRepository }: Dependencies) => ({
       throw new ApiError(409, 'Book cannot be deleted while rental history exists');
     }
   },
-});
-
-export type BooksService = ReturnType<typeof createBooksService>;
+};

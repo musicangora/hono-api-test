@@ -3,7 +3,7 @@ import { and, desc, eq, isNull } from 'drizzle-orm';
 import { db } from '../db/index.js';
 import { books, rentals, users } from '../db/schema.js';
 
-export const createRentalsRepository = () => ({
+export const rentalsRepository = {
   findAllDetailed: () =>
     db
       .select({
@@ -67,6 +67,4 @@ export const createRentalsRepository = () => ({
       .where(eq(rentals.id, rentalId))
       .returning()
       .get(),
-});
-
-export type RentalsRepository = ReturnType<typeof createRentalsRepository>;
+};

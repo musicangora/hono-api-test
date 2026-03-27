@@ -1,14 +1,10 @@
 import type { Context } from 'hono';
 
+import { booksService } from '../services/books.js';
 import type { AppBindings } from '../types.js';
 import { bookInputSchema, bookSearchSchema, idParamSchema } from '../validators.js';
-import type { BooksService } from '../services/books.js';
 
-type Dependencies = {
-  booksService: BooksService;
-};
-
-export const createBooksController = ({ booksService }: Dependencies) => ({
+export const booksController = {
   list: (c: Context<AppBindings>) => c.json(booksService.listBooks()),
 
   search: (c: Context<AppBindings>) => {
@@ -37,6 +33,4 @@ export const createBooksController = ({ booksService }: Dependencies) => ({
     booksService.deleteBook(id);
     return c.body(null, 204);
   },
-});
-
-export type BooksController = ReturnType<typeof createBooksController>;
+};

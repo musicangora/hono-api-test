@@ -1,14 +1,10 @@
 import type { Context } from 'hono';
 
-import type { RentalsService } from '../services/rentals.js';
+import { rentalsService } from '../services/rentals.js';
 import type { AppBindings } from '../types.js';
 import { idParamSchema, rentalCreateSchema } from '../validators.js';
 
-type Dependencies = {
-  rentalsService: RentalsService;
-};
-
-export const createRentalsController = ({ rentalsService }: Dependencies) => ({
+export const rentalsController = {
   list: (c: Context<AppBindings>) => c.json(rentalsService.listRentals()),
 
   listMine: (c: Context<AppBindings>) => {
@@ -28,6 +24,4 @@ export const createRentalsController = ({ rentalsService }: Dependencies) => ({
     const { id } = idParamSchema.parse(c.req.param());
     return c.json(rentalsService.returnRental(id));
   },
-});
-
-export type RentalsController = ReturnType<typeof createRentalsController>;
+};

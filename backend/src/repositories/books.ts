@@ -3,7 +3,7 @@ import { desc, eq, like, or } from 'drizzle-orm';
 import { db } from '../db/index.js';
 import { books } from '../db/schema.js';
 
-export const createBooksRepository = () => ({
+export const booksRepository = {
   findAll: () => db.select().from(books).orderBy(desc(books.createdAt)).all(),
 
   search: (query: string) => {
@@ -35,6 +35,4 @@ export const createBooksRepository = () => ({
     db.update(books).set(payload).where(eq(books.id, id)).returning().get(),
 
   deleteById: (id: number) => db.delete(books).where(eq(books.id, id)).run(),
-});
-
-export type BooksRepository = ReturnType<typeof createBooksRepository>;
+};

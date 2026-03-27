@@ -1,21 +1,13 @@
 import { Hono } from 'hono';
 
-import type { BooksController } from '../controllers/books.js';
+import { booksController } from '../controllers/books.js';
 import type { AppBindings } from '../types.js';
 
-type Dependencies = {
-  booksController: BooksController;
-};
+export const booksRouter = new Hono<AppBindings>();
 
-export const createBooksRouter = ({ booksController }: Dependencies) => {
-  const router = new Hono<AppBindings>();
-
-  router.get('/', booksController.list);
-  router.get('/search', booksController.search);
-  router.get('/:id', booksController.getById);
-  router.post('/', booksController.create);
-  router.put('/:id', booksController.update);
-  router.delete('/:id', booksController.remove);
-
-  return router;
-};
+booksRouter.get('/', booksController.list);
+booksRouter.get('/search', booksController.search);
+booksRouter.get('/:id', booksController.getById);
+booksRouter.post('/', booksController.create);
+booksRouter.put('/:id', booksController.update);
+booksRouter.delete('/:id', booksController.remove);
